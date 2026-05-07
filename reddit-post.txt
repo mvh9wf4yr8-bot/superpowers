@@ -1,0 +1,19 @@
+Title: Superpowers now supports Claude Code's native task management system
+
+I've been using Superpowers with Claude Code for a while, and the one thing that always bothered me was that task tracking lived entirely in markdown — no runtime visibility, no enforcement, no way to know if the agent actually finished a task before moving on.
+
+Claude Code v2.1.16 shipped a native task management system (the TodoWrite/TodoRead tools), and I put together a fork of Superpowers that integrates it properly.
+
+What it adds:
+
+- Tasks are tracked at runtime using CC's native TodoWrite tool, not just in the plan markdown
+- Real-time progress visibility — you can see exactly what the agent is working on and what's done
+- Pre-commit hook blocks git commit if tasks are still open, so the agent can't mark work done prematurely
+- Structured task metadata (Goal / Files / Acceptance Criteria / Verify) embedded directly in the task format
+- Dependency tracking so parallel agents don't step on each other
+
+It stays fully compatible with the upstream obra/superpowers workflow — same skills, same commands, just with CC-native task management layered on top.
+
+Fork is at: https://github.com/pcvelz/superpowers
+
+Happy to answer questions or take PRs if anyone wants to contribute CC-specific enhancements.

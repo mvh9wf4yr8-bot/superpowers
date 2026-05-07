@@ -1,5 +1,7 @@
 # Superpowers Extended for Claude Code
 
+**Released 23 January:** Added support for Claude Code's native task management system.
+
 A community-maintained fork of [obra/superpowers](https://github.com/obra/superpowers) specifically for Claude Code users.
 
 ## Why This Fork Exists

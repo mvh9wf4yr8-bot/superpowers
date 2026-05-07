@@ -1,0 +1,43 @@
+## Pull Request: Claude Code Native Task Management Support
+
+**From:** pcvelz/superpowers → obra/superpowers
+
+---
+
+### Summary
+
+This PR adds support for Claude Code's native task management system, released in CC v2.1.16. It extends the core Superpowers workflow without breaking cross-platform compatibility.
+
+### Changes
+
+**README.md**
+- Added release note at the top noting Claude Code native task management support (Released 23 January)
+
+**skills/**
+- Added extended skill set with Claude Code-native task management integration
+- Structured task metadata format: Goal / Files / Acceptance Criteria / Verify
+- Skills leverage TodoWrite/TodoRead tools when running in Claude Code
+
+**hooks/**
+- Pre-commit hook gate: blocks `git commit` when tasks are marked incomplete
+- Ensures agents cannot prematurely close work items
+
+### Why This Belongs Upstream
+
+While Superpowers is cross-platform, Claude Code is its most widely used target. Native task management provides:
+- Real-time progress visibility during agent runs
+- Dependency tracking between parallel agents
+- Enforcement that tasks are complete before commits
+
+These improvements are opt-in (require CC v2.1.16+) and degrade gracefully on other platforms.
+
+### Testing
+
+- Verified skill loading on Claude Code v2.1.16+
+- Pre-commit hook tested on macOS (bash/zsh)
+- Cross-platform skill files remain unchanged
+
+### Related
+
+- Original discussion: https://github.com/obra/superpowers/pull/344
+- Fork: https://github.com/pcvelz/superpowers
